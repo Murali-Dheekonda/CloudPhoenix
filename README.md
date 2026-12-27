@@ -89,6 +89,38 @@ cd ..
 
 The launcher selects an available local port and opens the dashboard.
 
+## Interactive Pipeline Simulator (v1.1)
+
+The dashboard retains the original fixed recovery demo and adds a configurable
+run using the **same** simulated S3, SQS, Lambda-compatible worker and DynamoDB
+processing path. Use 100 records for a quick demonstration, or increase the
+volume up to 10,000. Duplicate, invalid and temporary failure percentages are
+configurable from 0 to 30. Inputs are synthetic, with percentage counts rounded
+down to whole records; failure percentages apply only to valid unique records.
+
+- Duplicate inputs and invalid amounts are quarantined using the existing validator.
+- Delayed valid records are grouped into up to two missing-source batches: a
+  retry batch, and (when at least two records are delayed) a DLQ recovery batch.
+- A small original batch of up to 25 valid records is replayed to demonstrate
+  conditional-write idempotency; the replay is not counted as new input.
+- The dashboard reports actual measured throughput, recovered transaction and
+  queue-message counts, integrity checks, paginated delivered events and quarantined
+  records. Download the full JSON report directly from the dashboard.
+- Each run uses isolated in-memory Moto resources and stores the latest report
+  locally. The most recent completed report is displayed on refresh or restart.
+
+Run the custom pipeline via the API:
+
+```powershell
+$body = @{ records = 100; duplicate_percent = 5; invalid_percent = 10; failure_percent = 5 } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/api/pipeline/run" -ContentType "application/json" -Body $body
+```
+
+Use the port printed by the launcher if it differs from 8000. Larger runs are
+synchronous and can take longer on slower machines; throughput is a local
+simulated end-to-end measurement, not real AWS performance. No live AWS calls
+are made. The original 8-record demonstration remains unchanged.
+
 ## Demonstration Results
 
 | Metric | Verified result |
@@ -133,7 +165,7 @@ production AWS throughput.
 python -m unittest discover -s tests -v
 ```
 
-15 automated tests passed during local development, covering validation,
+The automated suite includes 15 original tests and six configurable-pipeline tests, covering validation,
 retry behaviour, S3 integrity, SQS redrive, DynamoDB conditional writes
 and end-to-end recovery.
 

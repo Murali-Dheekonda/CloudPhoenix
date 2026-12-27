@@ -118,6 +118,25 @@ jobs:
           print("Container recovery test: PASS")
           PY
 
+      - name: Test configurable pipeline
+        run: |
+          curl -fsS -X POST http://127.0.0.1:8080/api/pipeline/run \
+            -H 'Content-Type: application/json' \
+            -d '{"records":100,"duplicate_percent":10,"invalid_percent":5,"failure_percent":10}' \
+            -o custom-report.json
+          python - <<'PYTEST'
+          import json
+          with open("custom-report.json") as file:
+              report = json.load(file)
+          assert report["status"] == "HEALTHY"
+          assert report["metrics"]["total_records"] == 100
+          assert report["metrics"]["delivered_records"] == 85
+          assert report["metrics"]["rejected_records"] == 15
+          assert report["metrics"]["recovered_records"] == 8
+          assert all(report["integrity_checks"].values())
+          print("Configurable container demo: PASS")
+          PYTEST
+
       - name: Cleanup container
         if: always()
         run: |

@@ -8,6 +8,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from src.demo_service import run_demo, REPORT_FILE
+from src.custom_service import PipelineConfig, run_custom
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +18,7 @@ DASHBOARD = ROOT / "dashboard" / "dist"
 app = FastAPI(
     title="CloudPhoenix API",
     description="Self-healing cloud data infrastructure",
-    version="1.0.0"
+    version="1.1.0"
 )
 
 logger = logging.getLogger(__name__)
@@ -33,7 +34,7 @@ def root():
 
     return {
         "application": "CloudPhoenix",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "environment": "Local AWS simulation"
     }
 
@@ -73,6 +74,18 @@ def execute_demo():
         raise HTTPException(
             status_code=500,
             detail="Demo execution failed. Check server logs."
+        )
+
+
+@app.post("/api/pipeline/run")
+def execute_custom_pipeline(config: PipelineConfig):
+    try:
+        return run_custom(config)
+    except Exception:
+        logger.exception("CloudPhoenix custom pipeline failed")
+        raise HTTPException(
+            status_code=500,
+            detail="Custom pipeline failed. Check server logs."
         )
 
 
