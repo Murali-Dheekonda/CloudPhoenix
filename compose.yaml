@@ -1,0 +1,15 @@
+services:
+  cloudphoenix:
+    build: .
+    image: cloudphoenix:1.0
+    container_name: cloudphoenix
+    init: true
+
+    ports:
+      - "127.0.0.1:8080:8000"
+
+    volumes:
+      - cloudphoenix-logs:/app/logs
+
+volumes:
+  cloudphoenix-logs:

@@ -1,0 +1,4 @@
+boto3==1.45.8
+moto[s3,sqs,dynamodb]==5.2.7
+fastapi==0.169.0
+uvicorn==0.58.0

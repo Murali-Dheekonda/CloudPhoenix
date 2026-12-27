@@ -1,0 +1,16 @@
+.git
+.venv
+**/__pycache__
+**/node_modules
+dashboard/dist
+dist
+logs
+infrastructure/.terraform
+data/raw
+data/processed
+data/quarantine
+.env
+.env.*
+*.tfstate
+*.tfstate.*
+*.db

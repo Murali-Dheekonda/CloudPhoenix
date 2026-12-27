@@ -1,0 +1,50 @@
+{
+    "timestamp": "2026-12-27T20:13:25.234373+00:00",
+    "environment": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.15.2",
+    "benchmark_type": "Local Python and SQLite pipeline",
+    "results": [
+        {
+            "records": 1000,
+            "delivered": 850,
+            "rejected": 150,
+            "duration_seconds": 5.0007,
+            "records_per_second": 199.97,
+            "stage_durations": {
+                "ingestion": 0.0244,
+                "validation": 0.0264,
+                "delivery": 4.8981,
+                "audit": 0.0517
+            },
+            "status": "HEALTHY"
+        },
+        {
+            "records": 5000,
+            "delivered": 4250,
+            "rejected": 750,
+            "duration_seconds": 22.24,
+            "records_per_second": 224.82,
+            "stage_durations": {
+                "ingestion": 0.0227,
+                "validation": 0.0479,
+                "delivery": 22.1317,
+                "audit": 0.0378
+            },
+            "status": "HEALTHY"
+        },
+        {
+            "records": 10000,
+            "delivered": 8500,
+            "rejected": 1500,
+            "duration_seconds": 48.3122,
+            "records_per_second": 206.99,
+            "stage_durations": {
+                "ingestion": 0.0073,
+                "validation": 0.062,
+                "delivery": 48.1804,
+                "audit": 0.0626
+            },
+            "status": "HEALTHY"
+        }
+    ]
+}
